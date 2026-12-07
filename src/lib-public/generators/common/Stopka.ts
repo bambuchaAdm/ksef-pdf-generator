@@ -2,7 +2,6 @@ import { Content, ContentQr } from 'pdfmake/interfaces';
 import FormatTyp from '../../../shared/enums/common.enum';
 import {
   createHeader,
-  createLabelText,
   createSection,
   createSubHeader,
   formatText,
