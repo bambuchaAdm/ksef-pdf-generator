@@ -330,6 +330,7 @@ export function createHeader(text: string, margin?: Margins): Content[] {
     {
       stack: [formatText(text, FormatTyp.HeaderContent)],
       margin: margin ?? [0, 8, 0, 8],
+      headlineLevel: 1,
     },
   ];
 }
@@ -339,6 +340,7 @@ export function createSubHeader(text: string, margin?: Margins): Content[] {
     {
       stack: [formatText(text, FormatTyp.SubHeaderContent)],
       margin: margin ?? [0, 4, 0, 4],
+      headlineLevel: 2,
     },
   ];
 }

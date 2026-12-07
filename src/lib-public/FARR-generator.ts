@@ -5,7 +5,7 @@ import { generateStyle } from '@shared/PDF-functions';
 import { generateDaneFaKorygowanej } from './generators/common/DaneFaKorygowanej';
 import { generateRozliczenie } from './generators/common/Rozliczenie';
 import { generateStopka } from './generators/common/Stopka';
-import { generatePageFooter } from './generators/common/PageFooter';
+import { generatePageFooter, keepHeadingsWithContent } from './generators/common/PageFooter';
 import { generateDodatkoweInformacje } from './generators/FA_RR/DodatkoweInformacje';
 import { generateNaglowek } from './generators/FA_RR/Naglowek';
 import { generatePlatnosc } from './generators/FA_RR/Platnosc';
@@ -35,6 +35,7 @@ export function generateFARR(invoice: FaRR, additionalData: AdditionalDataTypes)
       ...generateStopka(additionalData, invoice.Stopka, invoice.Naglowek),
     ],
     footer: generatePageFooter(invoice.Naglowek?.SystemInfo?._text),
+    pageBreakBefore: keepHeadingsWithContent,
     ...generateStyle(),
   };
 

@@ -16,7 +16,7 @@ import { generateDaneFaKorygowanej } from './generators/common/DaneFaKorygowanej
 import { generateNaglowek } from './generators/common/Naglowek';
 import { generateRozliczenie } from './generators/common/Rozliczenie';
 import { generateStopka } from './generators/common/Stopka';
-import { generatePageFooter } from './generators/common/PageFooter';
+import { generatePageFooter, keepHeadingsWithContent } from './generators/common/PageFooter';
 import { AdditionalDataTypes } from './types/common.types';
 import { Faktura } from './types/fa2.types';
 import { generateWatermark } from '@shared/consts/watermark';
@@ -56,6 +56,7 @@ export function generateFA2(invoice: Faktura, additionalData: AdditionalDataType
       ...generateStopka(additionalData, invoice.Stopka, invoice.Naglowek, invoice.Fa?.WZ),
     ],
     footer: generatePageFooter(invoice.Naglowek?.SystemInfo?._text),
+    pageBreakBefore: keepHeadingsWithContent,
     ...generateStyle(),
   };
 
