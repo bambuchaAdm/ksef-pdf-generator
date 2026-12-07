@@ -21,7 +21,6 @@ import { FP, Naglowek, Stopka } from '../../types/fa2.types';
 import { Zalacznik } from '../../types/fa3.types';
 import { generateZalaczniki } from './Zalaczniki';
 import i18n from 'i18next';
-import { createVersionLabel } from '@shared/generators/common/functions';
 
 export function generateStopka(
   additionalData?: AdditionalDataTypes,
@@ -47,19 +46,6 @@ export function generateStopka(
     ...(zalaczniki.length ? zalaczniki : []),
     { stack: [...qrCode], unbreakable: true },
     { stack: [...qr2Code], unbreakable: true },
-    createSection(
-      [
-        {
-          stack: createLabelText(
-            i18n.t('invoice.footer.generatedIn'),
-            createVersionLabel(naglowek?.SystemInfo?._text)
-          ),
-          margin: [0, 8, 0, 0],
-        },
-      ],
-      false,
-      [0, 0, 0, 0]
-    ),
   ];
 
   return createSection(result, false, [0, 0, 0, 0]);

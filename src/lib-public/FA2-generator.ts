@@ -16,13 +16,12 @@ import { generateDaneFaKorygowanej } from './generators/common/DaneFaKorygowanej
 import { generateNaglowek } from './generators/common/Naglowek';
 import { generateRozliczenie } from './generators/common/Rozliczenie';
 import { generateStopka } from './generators/common/Stopka';
+import { generatePageFooter } from './generators/common/PageFooter';
 import { AdditionalDataTypes } from './types/common.types';
 import { Faktura } from './types/fa2.types';
 import { generateWatermark } from '@shared/consts/watermark';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { TRodzajFaktury } from '@shared/consts/FA.const';
-import { Position } from '@shared/enums/common.enum';
-import i18n from 'i18next';
 import { generateInfo } from '@shared/utils/generate-info';
 
 pdfMake.addVirtualFileSystem(pdfFonts);
@@ -56,13 +55,7 @@ export function generateFA2(invoice: Faktura, additionalData: AdditionalDataType
       generateWarunkiTransakcji(invoice.Fa?.WarunkiTransakcji),
       ...generateStopka(additionalData, invoice.Stopka, invoice.Naglowek, invoice.Fa?.WZ),
     ],
-    footer: (currentPage, pageCount) => {
-      return {
-        text: `${currentPage.toString()} ${i18n.t('invoice.footer.pagesTotal')} ${pageCount}`,
-        alignment: Position.RIGHT,
-        margin: [0, 0, 40, 0],
-      };
-    },
+    footer: generatePageFooter(invoice.Naglowek?.SystemInfo?._text),
     ...generateStyle(),
   };
 
